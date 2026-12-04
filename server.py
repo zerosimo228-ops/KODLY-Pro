@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def send(self, status, data, typ="application/json; charset=utf-8", headers=None):
         self.send_response(status); self.send_header("Content-Type",typ); self.send_header("X-Content-Type-Options","nosniff"); self.send_header("Referrer-Policy","same-origin")
-        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src blob:; img-src 'self' data:;")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; frame-src 'self' blob: data:; img-src 'self' data:; base-uri 'self'; form-action 'self';")
         for k,v in (headers or {}).items(): self.send_header(k,v)
         self.end_headers()
         if isinstance(data,(dict,list)): data=json.dumps(data,ensure_ascii=False).encode()
